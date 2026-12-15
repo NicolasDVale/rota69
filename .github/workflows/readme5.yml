@@ -1,0 +1,31 @@
+name: ReadmeSamp
+on:
+  push:
+    paths: ['.github/workflows/readme5.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          import os
+          s=open('README.md',encoding='utf-8').read() if os.path.exists('README.md') else '# rota69\n'
+          bloco='''
+          > **Contexto:** site/sistema de transportes construído para uma comunidade de **roleplay no SA-MP** (San Andreas Multiplayer), com frota, rotas, motoristas, painel administrativo e área do funcionário. 🌐 [Site no ar](https://nicolasdvale.github.io/rota69/)
+          '''
+          if 'roleplay no SA-MP' not in s:
+              p=s.split('\n',1); s=p[0]+'\n'+bloco+(p[1] if len(p)>1 else '')
+          open('README.md','w',encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm .github/workflows/readme5.yml
+          git add README.md
+          git commit -m 'Contexto SA-MP no README'
+          git push
