@@ -1,0 +1,27 @@
+name: FixRota
+on:
+  push:
+    paths: ['.github/workflows/readme7.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          s=open('README.md',encoding='utf-8').read()
+          s=s.replace('site/sistema de transportes construído','site do Rota 69 — Saloon & Moto Bar, construído')
+          s=s.replace('com frota, rotas, motoristas, painel administrativo e área do funcionário','com cardápio, eventos, área do cliente e painel da equipe')
+          open('README.md','w',encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm .github/workflows/readme7.yml
+          git add README.md
+          git commit -m 'Ajustar descrição da Rota 69 no README'
+          git push
