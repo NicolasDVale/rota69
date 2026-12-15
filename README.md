@@ -1,6 +1,6 @@
 # Rota 69 — Saloon & Moto Bar
 
-> **Contexto:** site/sistema de transportes construído para uma comunidade de **roleplay no SA-MP** (San Andreas Multiplayer), com frota, rotas, motoristas, painel administrativo e área do funcionário. 🌐 [Site no ar](https://nicolasdvale.github.io/rota69/)
+> **Contexto:** site do Rota 69 — Saloon & Moto Bar, construído para uma comunidade de **roleplay no SA-MP** (San Andreas Multiplayer), com cardápio, eventos, área do cliente e painel da equipe. 🌐 [Site no ar](https://nicolasdvale.github.io/rota69/)
 
 Site institucional em HTML, CSS e JavaScript (arquivo único `index.html`) para o Rota 69 — Saloon & Moto Bar, em São Roque/SP.
 
